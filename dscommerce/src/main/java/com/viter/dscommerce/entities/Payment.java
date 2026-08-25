@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 @Entity
-@Table
+@Table(name = "tb_payment")
 public class Payment {
 
     @Id
