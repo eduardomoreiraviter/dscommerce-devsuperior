@@ -31,4 +31,18 @@ public class ProductService {
         Page<Product> result = repository.findAll(pageable);
         return result.map(x -> new ProductDTO(x));
     }
+
+    @Transactional
+    public ProductDTO insert(ProductDTO dto){
+
+        Product entitty = new Product();
+        entitty.setName(dto.getName());
+        entitty.setDescription(dto.getDescription());
+        entitty.setPrice(dto.getPrice());
+        entitty.setImgUrl(dto.getImgUrl());
+
+        entitty = repository.save(entitty);
+
+        return new ProductDTO(entitty);
+    }
 }
