@@ -34,15 +34,24 @@ public class ProductService {
 
     @Transactional
     public ProductDTO insert(ProductDTO dto){
-
         Product entitty = new Product();
+        copyDtoToEntity(dto, entitty);
+        entitty = repository.save(entitty);
+        return new ProductDTO(entitty);
+    }
+
+    @Transactional
+    public ProductDTO update(Long id, ProductDTO dto){
+        Product entitty = repository.getReferenceById(id);
+        copyDtoToEntity(dto, entitty);
+        entitty = repository.save(entitty);
+        return new ProductDTO(entitty);
+    }
+
+    private void copyDtoToEntity(ProductDTO dto, Product entitty) {
         entitty.setName(dto.getName());
         entitty.setDescription(dto.getDescription());
         entitty.setPrice(dto.getPrice());
         entitty.setImgUrl(dto.getImgUrl());
-
-        entitty = repository.save(entitty);
-
-        return new ProductDTO(entitty);
     }
 }
