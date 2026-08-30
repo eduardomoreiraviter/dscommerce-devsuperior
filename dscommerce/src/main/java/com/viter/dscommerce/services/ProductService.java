@@ -4,11 +4,14 @@ import com.viter.dscommerce.dto.ProductDTO;
 import com.viter.dscommerce.entities.Product;
 import com.viter.dscommerce.repositories.ProductRepository;
 import com.viter.dscommerce.services.exceptions.ResourceNotFoudException;
+import jakarta.persistence.EntityNotFoundException;
+import org.hibernate.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.exc.InvalidDefinitionException;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,11 +44,12 @@ public class ProductService {
     }
 
     @Transactional
-    public ProductDTO update(Long id, ProductDTO dto){
-        Product entitty = repository.getReferenceById(id);
-        copyDtoToEntity(dto, entitty);
-        entitty = repository.save(entitty);
-        return new ProductDTO(entitty);
+    public ProductDTO update(Long id, ProductDTO dto) {
+            Product entitty = repository.findById(id)
+                            .orElseThrow(() -> new ResourceNotFoudException("Recurso não encontrado"));
+            copyDtoToEntity(dto, entitty);
+            entitty = repository.save(entitty);
+            return new ProductDTO(entitty);
     }
 
     @Transactional
