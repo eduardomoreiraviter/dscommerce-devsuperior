@@ -48,6 +48,11 @@ public class ProductService {
         return new ProductDTO(entitty);
     }
 
+    @Transactional
+    public void delete(Long id){
+        repository.deleteById(id);
+    }
+
     private void copyDtoToEntity(ProductDTO dto, Product entitty) {
         entitty.setName(dto.getName());
         entitty.setDescription(dto.getDescription());
