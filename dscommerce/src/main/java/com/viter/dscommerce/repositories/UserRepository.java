@@ -3,6 +3,7 @@ package com.viter.dscommerce.repositories;
 import java.util.List;
 
 import com.viter.dscommerce.entities.User;
+import com.viter.dscommerce.projections.UserDetailsProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
