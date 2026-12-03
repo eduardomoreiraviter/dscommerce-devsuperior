@@ -14,14 +14,14 @@ public class Role implements GrantedAuthority {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String authrity;
+    private String authority;
 
     public Role() {
     }
 
-    public Role(Long id, String authrity) {
+    public Role(Long id, String authority) {
         this.id = id;
-        this.authrity = authrity;
+        this.authority = authority;
     }
 
     public Long getId() {
@@ -32,12 +32,8 @@ public class Role implements GrantedAuthority {
         this.id = id;
     }
 
-    public String getAuthrity() {
-        return authrity;
-    }
-
-    public void setAuthrity(String authrity) {
-        this.authrity = authrity;
+    public void setAuthority(String authority) {
+        this.authority = authority;
     }
 
     @Override
@@ -45,16 +41,16 @@ public class Role implements GrantedAuthority {
         if (o == null || getClass() != o.getClass()) return false;
 
         Role role = (Role) o;
-        return Objects.equals(authrity, role.authrity);
+        return Objects.equals(authority, role.authority);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(authrity);
+        return Objects.hashCode(authority);
     }
 
     @Override
     public @Nullable String getAuthority() {
-        return "";
+        return authority;
     }
 }

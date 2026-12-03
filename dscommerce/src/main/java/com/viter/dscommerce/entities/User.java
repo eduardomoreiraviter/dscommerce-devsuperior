@@ -28,7 +28,7 @@ public class User implements UserDetails {
 
     @ManyToMany
     @JoinTable(name = "tb_user_role",
-                joinColumns = @JoinColumn(name = "user_id)"),
+                joinColumns = @JoinColumn(name = "user_id"),
                 inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
 
@@ -136,7 +136,7 @@ public class User implements UserDetails {
 
     public boolean hasROle(String roleName) {
         for (Role role : roles){
-            if (role.getAuthrity().equals(roleName)){
+            if (role.getAuthority().equals(roleName)){
                 return true;
             }
         }
